@@ -57,8 +57,17 @@ Khởi động riêng/chung: <input id="s_kd" type="number" style="width:70px"> 
 <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-database-compat.js"></script>
 <script>
 // ===== CẤU HÌNH: điền thông tin của bạn =====
-const firebaseConfig={apiKey:"...",authDomain:"...",databaseURL:"https://YOUR-PROJECT-default-rtdb.firebaseio.com",projectId:"...",appId:"..."};
-const SHEET_URL="https://script.google.com/macros/s/XXXX/exec"; // Apps Script Web App
+const firebaseConfig = {
+  apiKey: "AIzaSyAJjBz5ZMiEj0pg7QqXj79EVxMP6WD2cW0",
+  authDomain: "olympia-2dd6f.firebaseapp.com",
+  databaseURL: "https://olympia-2dd6f-default-rtdb.asia-southeast1.firebasedatabase.app",
+  projectId: "olympia-2dd6f",
+  storageBucket: "olympia-2dd6f.firebasestorage.app",
+  messagingSenderId: "432021773575",
+  appId: "1:432021773575:web:60c838e289f52d4d34f9a2",
+  measurementId: "G-TRT886GYMM"
+};
+ const SHEET_URL="https://script.google.com/macros/s/AKfycbyNS1fg9gQtny0ajpgKS_ZYhPeUYLCniBdrxUPk_DO6hFlQ3QLCPDXJPHCLXoP-4VPzcg/exec"; // Apps Script Web App
 // ============================================
 firebase.initializeApp(firebaseConfig);const auth=firebase.auth(),db=firebase.database(),SV=firebase.database.ServerValue;
 let prof=null,G={},offset=0,SET={kd:3,cnv:15,tt:"20,20,30,30",vd:"15,20"},players={},muted=false;
