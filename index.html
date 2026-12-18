@@ -27,7 +27,7 @@ button{background:var(--cy);color:#012;font-weight:700;cursor:pointer}button.r{b
 
 <div id="app" class="wrap hide">
 <div class="row" style="justify-content:space-between"><span id="me"></span><span><button onclick="toggleMute()" id="mb">🔊</button><button class="r" onclick="auth.signOut()">Thoát</button></span></div>
-<div id="rd" style="text-align:center;font-weight:700;margin:8px;font-size:18px"></div><div class="scores" id="scores"></div>
+<div id="rd" style="text-align:center;font-weight:700;margin:8px;font-size:18px"></div><div id="err2" style="color:#ffcc80;font-size:13px;word-break:break-all"></div><div class="scores" id="scores"></div>
 <div id="who"></div><div class="timer" id="tm"></div>
 <div id="board" class="hide"></div><div class="qbox"><div id="qm" style="opacity:.7"></div><div id="qt">Chờ câu hỏi…</div><div id="qmed" style="text-align:center;margin-top:8px"></div></div>
 <button id="cb" class="hide" onclick="cnvBell()">🔔 TRẢ LỜI CHƯỚNG NGẠI VẬT</button><button id="buzz" class="hide" onclick="buzz()">BẤM CHUÔNG<br><small>(Space)</small></button>
@@ -57,18 +57,8 @@ Khởi động riêng/chung: <input id="s_kd" type="number" style="width:70px"> 
 <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-database-compat.js"></script>
 <script>
 // ===== CẤU HÌNH: điền thông tin của bạn =====
-// For Firebase JS SDK v7.20.0 and later, measurementId is optional
-const firebaseConfig = {
-  apiKey: "AIzaSyAJjBz5ZMiEj0pg7QqXj79EVxMP6WD2cW0",
-  authDomain: "olympia-2dd6f.firebaseapp.com",
-  databaseURL: "https://olympia-2dd6f-default-rtdb.asia-southeast1.firebasedatabase.app",
-  projectId: "olympia-2dd6f",
-  storageBucket: "olympia-2dd6f.firebasestorage.app",
-  messagingSenderId: "432021773575",
-  appId: "1:432021773575:web:60c838e289f52d4d34f9a2",
-  measurementId: "G-TRT886GYMM"
-};
- const SHEET_URL="https://script.google.com/macros/s/AKfycbyNS1fg9gQtny0ajpgKS_ZYhPeUYLCniBdrxUPk_DO6hFlQ3QLCPDXJPHCLXoP-4VPzcg/exec"; // Apps Script Web App
+const firebaseConfig={apiKey:"...",authDomain:"...",databaseURL:"https://YOUR-PROJECT-default-rtdb.firebaseio.com",projectId:"...",appId:"..."};
+const SHEET_URL="https://script.google.com/macros/s/XXXX/exec"; // Apps Script Web App
 // ============================================
 firebase.initializeApp(firebaseConfig);const auth=firebase.auth(),db=firebase.database(),SV=firebase.database.ServerValue;
 let prof=null,G={},offset=0,SET={kd:3,cnv:15,tt:"20,20,30,30",vd:"15,20"},players={},muted=false;
@@ -86,7 +76,9 @@ function toggleMute(){muted=!muted;$('mb').textContent=muted?'🔇':'🔊';bgmUp
 function login(){auth.signInWithEmailAndPassword($('u').value.trim().toLowerCase().replace('@olympia.local','')+'@olympia.local',$('p').value).catch(e=>{$('err').textContent='Lỗi: '+e.code+' – '+e.message;console.error(e)})}
 auth.onAuthStateChanged(async u=>{
  if(!u){$('login').classList.remove('hide');$('app').classList.add('hide');return}
- prof=(await db.ref('users/'+u.uid).once('value')).val()||{name:u.email,role:'player'};
+ let snap=null,perr='';try{snap=(await db.ref('users/'+u.uid).once('value')).val()}catch(e){perr=e.code||e.message}
+ prof=snap||{name:u.email,role:'player'};
+ if(!snap){$('err2').textContent='⚠ Không đọc được hồ sơ users/'+u.uid+(perr?' (lỗi: '+perr+')':' (không có dữ liệu)')+' | Database: '+firebaseConfig.databaseURL}else $('err2').textContent='';
  $('login').classList.add('hide');$('app').classList.remove('hide');
  $('me').textContent=prof.name+(prof.role==='admin'?' (Admin)':' – vị trí '+prof.slot);
  if(prof.role==='admin')$('admin').classList.remove('hide');
